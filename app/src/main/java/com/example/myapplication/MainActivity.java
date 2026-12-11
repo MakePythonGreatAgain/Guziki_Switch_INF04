@@ -2,11 +2,16 @@ package com.example.myapplication;
 
 import android.graphics.Color;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
 import android.widget.Button;
 import android.widget.CompoundButton;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.Switch;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
@@ -24,6 +29,7 @@ public class MainActivity extends AppCompatActivity {
     private ImageView imageView;
 
     private Switch SwitchButton;
+    private EditText NumberObraz;
 
     int IndeksObrazu = 0;
 
@@ -50,12 +56,40 @@ public class MainActivity extends AppCompatActivity {
         {
             IndeksObrazu = savedInstanceState.getInt("obraz", 0);
         }
-
         WsteczButton = findViewById(R.id.WsteczButton);
         NastepnyButton = findViewById(R.id.NastepnyButton);
         imageView = findViewById(R.id.Obraz);
         SwitchButton = findViewById(R.id.buttonSwitch);
         MainLayout = findViewById(R.id.mainlayout);
+        NumberObraz = findViewById(R.id.NumberObraz);
+        NumberObraz.addTextChangedListener(
+                new TextWatcher() {
+                    @Override
+                    public void afterTextChanged(Editable editable) {
+
+                    }
+
+                    @Override
+                    public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+                    }
+
+                    @Override
+                    public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+                        Toast.makeText(MainActivity.this, ""+charSequence.toString(), Toast.LENGTH_SHORT).show();
+
+                        if (!charSequence.toString().equals("")){
+                            String numerTekstowo = charSequence.toString();
+                            int numer = Integer.parseInt(numerTekstowo);
+                            if (numer > 0 && numer <= 4){
+                                imageView.setImageResource(imageArray[numer - 1]);
+                            }
+
+                        }
+
+                    }
+                }
+        );
 
         NastepnyButton.setOnClickListener(view -> {
             if (IndeksObrazu >= imageArray.length - 1){
