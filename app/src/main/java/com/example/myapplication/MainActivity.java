@@ -4,8 +4,12 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.CompoundButton;
 import android.widget.ImageView;
+import android.widget.Switch;
+
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -19,7 +23,7 @@ public class MainActivity extends AppCompatActivity {
 
     private ImageView imageView;
 
-    private Button SwitchButton;
+    private Switch SwitchButton;
 
     int IndeksObrazu = 0;
 
@@ -54,16 +58,44 @@ public class MainActivity extends AppCompatActivity {
         MainLayout = findViewById(R.id.mainlayout);
 
         NastepnyButton.setOnClickListener(view -> {
-            IndeksObrazu++;
+            if (IndeksObrazu >= imageArray.length - 1){
+
+                IndeksObrazu = 0;
+            }
+            else {
+                IndeksObrazu++;
+            }
+            imageView.setImageResource(imageArray[IndeksObrazu]);
         });
         WsteczButton.setOnClickListener(view -> {
-            IndeksObrazu--;
-        });
-        SwitchButton.setOnClickListener(view -> {
-            MainLayout.setBackgroundColor(Color.BLUE);
+            if(IndeksObrazu <= 0)
+            {
+                IndeksObrazu = imageArray.length - 1;
+            }
+            else {
+                IndeksObrazu--;
+            }
+            imageView.setImageResource(imageArray[IndeksObrazu]);
 
         });
+        SwitchButton.setOnCheckedChangeListener(
+                new CompoundButton.OnCheckedChangeListener() {
+                    @Override
+                    public void onCheckedChanged(@NonNull CompoundButton compoundButton, boolean b) {
+                        if (b)
+                        {
+                            MainLayout.setBackgroundColor(Color.rgb(3,20,100));
+                        }
+                        else {
+                            MainLayout.setBackgroundColor(Color.rgb(48, 91, 76));
+                        }
+                    }
+                }
+        );
 
-
+    }
+    private int imageArray(int IndeksObraz)
+    {
+        return 0;
     }
 }
